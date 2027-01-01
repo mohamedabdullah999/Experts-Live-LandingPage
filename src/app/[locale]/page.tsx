@@ -26,7 +26,7 @@ function eventJsonLd(locale: 'en' | 'ar', open: boolean) {
     '@context': 'https://schema.org',
     '@type': 'Event',
     name: 'Experts Live Saudi 2026',
-    description: c.meta.description,
+    description: open ? c.meta.description : c.closed.lead,
     inLanguage: locale,
     startDate: SITE.eventStart,
     endDate: '2026-11-30',
