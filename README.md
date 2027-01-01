@@ -58,6 +58,10 @@ pnpm db:export startup    # or: investor
 
 Protection: Zod validation on both sides, a honeypot field, a 10 KB body limit and an in-memory rate limit (5 requests/minute per IP). If the app runs on more than one instance, move the rate limit to the database or Redis.
 
+## After the event
+
+Tickets and forms close by themselves when Day 1 opens (`eventStart` in `src/lib/site.ts`). The page then shows a closed notice within 10 minutes, hides the sections written for before the event, and the API answers `410`. For a new edition, change the dates there and the texts in `src/content`. `APPLICATIONS_CLOSE_AT` (ISO date, optional) moves the closing time without a new build.
+
 ## Project structure
 
 ```
