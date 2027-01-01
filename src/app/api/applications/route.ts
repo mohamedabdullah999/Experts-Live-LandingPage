@@ -2,11 +2,12 @@ import { createHash } from 'node:crypto';
 import { NextResponse, type NextRequest } from 'next/server';
 import { applicationSchema, toFieldErrors, type Application } from '@/lib/applications';
 import { getPool } from '@/lib/db';
+import { registrationOpen } from '@/lib/event-window';
 import { isRateLimited } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 
-type ApiError = 'invalid' | 'rate_limited' | 'server' | 'too_large';
+type ApiError = 'invalid' | 'rate_limited' | 'server' | 'too_large' | 'closed';
 
 function json(status: number, body: Record<string, unknown>) {
   return NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -73,6 +74,8 @@ function toRow(app: Application) {
 }
 
 export async function POST(req: NextRequest) {
+  if (!registrationOpen()) return json(410, { ok: false, error: 'closed' satisfies ApiError });
+
   const contentLength = Number(req.headers.get('content-length') ?? 0);
   if (contentLength > MAX_BODY_BYTES) return json(413, { ok: false, error: 'too_large' satisfies ApiError });
 

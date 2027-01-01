@@ -8,6 +8,7 @@ interface Props {
   c: Content;
   en: Content;
   ar: Content;
+  open: boolean;
 }
 
 function Side({ content, primary }: { content: Content; primary: boolean }) {
@@ -31,7 +32,7 @@ function Side({ content, primary }: { content: Content; primary: boolean }) {
   );
 }
 
-export function Hero({ c, en, ar }: Props) {
+export function Hero({ c, en, ar, open }: Props) {
   return (
     <section id="top" className={styles.hero}>
       <div className={styles.stage} aria-hidden="true">
@@ -48,7 +49,7 @@ export function Hero({ c, en, ar }: Props) {
         </div>
 
         <div className={styles.below}>
-          <p className={styles.lead}>{c.hero.lead}</p>
+          <p className={styles.lead}>{open ? c.hero.lead : c.closed.lead}</p>
 
           <dl className={styles.meta}>
             <div className={styles.metaItem}>
@@ -68,13 +69,21 @@ export function Hero({ c, en, ar }: Props) {
           </dl>
 
           <div className={styles.ctas}>
-            {/* The headline is Demo Day, so applying to pitch is the main action */}
-            <ButtonLink href="#demo-day" data-form="startup">
-              {c.hero.ctaSecondary}
-            </ButtonLink>
-            <ButtonLink href={SITE.links.tickets} variant="secondary" external newTabLabel={c.a11y.opensNewTab}>
-              {c.ctaTicket}
-            </ButtonLink>
+            {open ? (
+              <>
+                {/* The headline is Demo Day, so applying to pitch is the main action */}
+                <ButtonLink href="#demo-day" data-form="startup">
+                  {c.hero.ctaSecondary}
+                </ButtonLink>
+                <ButtonLink href={SITE.links.tickets} variant="secondary" external newTabLabel={c.a11y.opensNewTab}>
+                  {c.ctaTicket}
+                </ButtonLink>
+              </>
+            ) : (
+              <ButtonLink href={SITE.links.website} external newTabLabel={c.a11y.opensNewTab}>
+                {c.closed.cta}
+              </ButtonLink>
+            )}
           </div>
         </div>
       </div>

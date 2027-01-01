@@ -77,6 +77,8 @@ export interface Content {
   nav: { label: string; href: string }[];
   langSwitch: { label: string; href: string; lang: Locale };
   ctaTicket: string;
+  /** Replaces tickets and forms once the event has started (src/lib/event-window.ts) */
+  closed: { lead: string; heading: string; body: string; cta: string };
   hero: {
     kicker: string;
     titleLines: [string, string];
@@ -152,6 +154,7 @@ export interface Content {
       network: string;
       rateLimited: string;
       server: string;
+      closed: string;
     };
   };
   superNourah: {

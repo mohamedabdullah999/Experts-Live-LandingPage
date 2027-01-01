@@ -28,6 +28,12 @@ const en: Content = {
   ],
   langSwitch: { label: 'العربية', href: '/ar', lang: 'ar' },
   ctaTicket: 'Get your ticket',
+  closed: {
+    lead: 'Applications and tickets for Experts Live Saudi 2026 are closed. Thank you to everyone who took part.',
+    heading: 'Demo Day applications are closed',
+    body: 'We are no longer accepting startups or investor requests for the 2026 edition. News about the conference is on the Experts Live Saudi website.',
+    cta: 'Visit Experts Live Saudi',
+  },
   hero: {
     kicker: 'Experts Live Saudi 2026',
     titleLines: ['Startups', 'Demo Day'],
@@ -227,6 +233,7 @@ const en: Content = {
       network: 'Couldn’t send. Check your connection and try again.',
       rateLimited: 'Too many attempts from this connection. Wait a minute, then try again.',
       server: 'Couldn’t save your details. Try again, or email hany@expertslive.sa.',
+      closed: 'Applications are closed.',
     },
   },
   superNourah: {

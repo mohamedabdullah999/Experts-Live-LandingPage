@@ -7,9 +7,9 @@ import { ButtonLink } from './Button';
 import { ElksaChip } from './Logos';
 import styles from './Header.module.css';
 
-export type HeaderCopy = Pick<Content, 'dir' | 'a11y' | 'nav' | 'langSwitch' | 'ctaTicket'>;
+export type HeaderCopy = Pick<Content, 'dir' | 'a11y' | 'nav' | 'langSwitch' | 'ctaTicket' | 'closed'>;
 
-export function Header({ c }: { c: HeaderCopy }) {
+export function Header({ c, open: registrationOpen }: { c: HeaderCopy; open: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -71,8 +71,13 @@ export function Header({ c }: { c: HeaderCopy }) {
           {c.langSwitch.label}
           <span className="visually-hidden"> — {c.a11y.switchLanguage}</span>
         </a>
-        <ButtonLink href={SITE.links.tickets} external newTabLabel={c.a11y.opensNewTab} size="small">
-          {c.ctaTicket}
+        <ButtonLink
+          href={registrationOpen ? SITE.links.tickets : SITE.links.website}
+          external
+          newTabLabel={c.a11y.opensNewTab}
+          size="small"
+        >
+          {registrationOpen ? c.ctaTicket : c.closed.cta}
         </ButtonLink>
       </div>
     </nav>

@@ -28,6 +28,12 @@
   gap: var(--space-6);
 }
 
+.closed {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
 .label {
   color: var(--cyan);
   font-size: var(--fs-sm);

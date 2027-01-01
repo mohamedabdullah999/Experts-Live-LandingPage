@@ -7,7 +7,7 @@ import { Button } from './Button';
 import styles from './ApplicationForm.module.css';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
-type FormError = 'network' | 'rateLimited' | 'server' | 'summary';
+type FormError = 'network' | 'rateLimited' | 'server' | 'summary' | 'closed';
 
 const MAX_BY_FIELD: Record<string, number> = {
   fullName: LIMITS.name,
@@ -123,7 +123,7 @@ export function ApplicationForm({ c }: { c: Pick<Content, 'locale' | 'form'> }) 
         setFormError('summary');
         requestAnimationFrame(() => focusFirstError(body.fields ?? {}));
       } else {
-        setFormError(res.status === 429 ? 'rateLimited' : 'server');
+        setFormError(res.status === 429 ? 'rateLimited' : res.status === 410 ? 'closed' : 'server');
         requestAnimationFrame(() => summaryRef.current?.focus());
       }
       setStatus('error');

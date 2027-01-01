@@ -1,9 +1,28 @@
 import type { Content } from '@/content/types';
+import { SITE } from '@/lib/site';
 import { ApplicationForm } from './ApplicationForm';
+import { ButtonLink } from './Button';
 import styles from './DemoDay.module.css';
 
-export function DemoDay({ c }: { c: Content }) {
+export function DemoDay({ c, open }: { c: Content; open: boolean }) {
   const d = c.demoDay;
+
+  if (!open) {
+    return (
+      <section id="demo-day" aria-labelledby="demo-title" className={styles.section}>
+        <div className={`container ${styles.closed}`}>
+          <h2 id="demo-title" className={styles.heading}>
+            {c.closed.heading}
+          </h2>
+          <p className={styles.intro}>{c.closed.body}</p>
+          <ButtonLink href={SITE.links.website} variant="secondary" external newTabLabel={c.a11y.opensNewTab}>
+            {c.closed.cta}
+          </ButtonLink>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section id="demo-day" aria-labelledby="demo-title" className={styles.section}>
       <div className={`container ${styles.grid}`}>
